@@ -1,11 +1,13 @@
 {{ define "main" }}
 <article class="post">
-  <div class="post-cover">{{ partial "cover.html" . }}</div>
+  <div class="post-cover{{ if gt (len (partial "books.html" .)) 1 }} multi{{ end }}">{{ partial "cover.html" . }}</div>
   {{ partial "tags.html" . }}
   <h1>{{ .Title }}</h1>
   {{ with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}
   {{ partial "meta.html" . }}
-  <p class="book-info">{{ range $i, $b := partial "books.html" . }}{{ if $i }}<span class="sep">/</span>{{ end }}『{{ $b.title }}』{{ with $b.author }} · {{ . }}{{ end }}{{ end }}</p>
+  {{- $groups := slice }}{{ $seen := dict }}
+  {{- range partial "books.html" . }}{{ if not (index $seen .author) }}{{ $seen = merge $seen (dict .author true) }}{{ $groups = $groups | append .author }}{{ end }}{{ end }}
+  <p class="book-info">{{ range $i, $a := $groups }}{{ if $i }}<span class="sep">/</span>{{ end }}{{ range where (partial "books.html" $) "author" $a }}『{{ .title }}』{{ end }}{{ with $a }} · {{ . }}{{ end }}{{ end }}</p>
   <div class="content">{{ .Content }}</div>
   <a class="back" href="{{ site.Home.RelPermalink }}">← 다른 기록 보기</a>
 </article>
