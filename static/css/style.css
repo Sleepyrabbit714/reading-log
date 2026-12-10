@@ -1,72 +1,51 @@
-:root {
-  --paper: #f7f3ec;
-  --ink: #2b2622;
-  --soft: #7a6f64;
-  --line: #e4dccf;
-  --accent: #8a4b3c;
-  --serif: 'MaruBuri', 'Noto Serif KR', serif;
-  --sans: 'Pretendard', -apple-system, 'Apple SD Gothic Neo', sans-serif;
-}
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0; background: var(--paper); color: var(--ink);
-  font-family: var(--sans); line-height: 1.7; word-break: keep-all;
-}
-a { color: inherit; text-decoration: none; }
-main, .site-head, .site-foot { max-width: 720px; margin: 0 auto; padding: 0 22px; }
+/* 시안 C — 잡지 지면: 흰 바탕, 굵은 검정 제목과 굵은 줄. 본문은 또렷한 본명조(500). 번호 매긴 목록 */
+:root{--bg:#fdfdfc;--ink:#111;--sub:#666;--line:#111;--hair:#e5e5e5;--accent:#1f6f5c;
+  --sans:'Pretendard',-apple-system,'Apple SD Gothic Neo',sans-serif;--serif:'Noto Serif KR',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+main,.site-head,.site-foot{max-width:820px;margin:0 auto;padding:0 28px}
 
-.site-head { padding-top: 56px; padding-bottom: 28px; border-bottom: 1px solid var(--line); margin-bottom: 36px; }
-.site-title { font-family: var(--serif); font-size: 34px; font-weight: 700; letter-spacing: -.5px; }
-.site-desc { margin: 6px 0 0; color: var(--soft); font-size: 15px; }
+.site-head{padding-top:56px;padding-bottom:20px;border-bottom:6px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.site-title{font-size:64px;font-weight:900;letter-spacing:-3px;line-height:1}
+.site-desc{margin:0 0 6px;color:var(--sub);font-size:15px;font-weight:600}
 
-.list { display: grid; gap: 28px; }
-.list-title { font-family: var(--serif); font-size: 26px; margin: 0 0 24px; }
-.card { display: grid; grid-template-columns: 120px 1fr; gap: 22px; align-items: start;
-  padding-bottom: 28px; border-bottom: 1px solid var(--line); }
-.card:last-child { border-bottom: 0; }
-.card-cover .cover { width: 120px; height: auto; display: block; border-radius: 6px;
-  box-shadow: 0 8px 20px -10px rgba(43,38,34,.45); transition: transform .2s ease; }
-.card:hover .cover { transform: translateY(-3px) rotate(-1deg); }
-.card-body { min-width: 0; }
-.card h2 { overflow-wrap: anywhere; font-family: var(--serif); font-size: 21px; line-height: 1.45; margin: 6px 0 6px; }
-.card h2 a:hover { color: var(--accent); }
-.summary { margin: 0 0 8px; color: #4b433c; font-size: 15px; }
+.list{counter-reset:n;display:grid;margin-top:8px}
+.card{counter-increment:n;display:grid;grid-template-columns:56px 1fr 96px;gap:24px;align-items:start;padding:28px 0;border-bottom:1px solid var(--hair)}
+.card::before{content:counter(n,decimal-leading-zero);grid-column:1;grid-row:1;font-size:28px;font-weight:900;color:var(--accent);line-height:1.2}
+.card-cover{grid-column:3;grid-row:1}
+.card-body{grid-column:2;grid-row:1;min-width:0}
+.card h2{font-family:var(--serif);font-size:24px;font-weight:700;line-height:1.4;letter-spacing:-.6px;margin:4px 0 8px}
+.card h2 a:hover{text-decoration:underline;text-underline-offset:4px}
+.summary{margin:0 0 10px;color:#2b2b2b;font-size:16px;font-family:var(--serif);font-weight:500}
 
-.tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 10px; }
-.tags a { font-size: 13px; color: var(--accent); }
-.tags a:hover { text-decoration: underline; }
-.tags-big a { font-size: 17px; }
-.tags-big span { color: var(--soft); font-size: 13px; }
-.meta { margin: 0; color: var(--soft); font-size: 13px; }
+.cover{--c:#444;aspect-ratio:3/4;width:100%;background:var(--c);display:flex;flex-direction:column;justify-content:space-between;padding:10px;color:#fff;border-radius:2px}
+.cv-title{font-family:var(--serif);font-weight:700;font-size:12px;line-height:1.3}
+.cv-author{font-size:9px;font-weight:600;opacity:.85;border-top:1px solid rgba(255,255,255,.5);padding-top:4px}
 
-.post { padding-bottom: 40px; }
-.post-cover .cover { width: 180px; display: block; margin: 0 0 28px; border-radius: 6px;
-  box-shadow: 0 14px 30px -14px rgba(43,38,34,.5); }
-.post h1 { font-family: var(--serif); font-size: 30px; line-height: 1.4; margin: 10px 0 10px; letter-spacing: -.3px; }
-.lede { font-family: var(--serif); color: #4b433c; font-size: 17px; margin: 0 0 10px; }
-.book-info { color: var(--soft); font-size: 14px; margin: 4px 0 0; }
-.content { font-family: var(--serif); font-size: 18px; line-height: 2; margin-top: 34px;
-  padding-top: 30px; border-top: 1px solid var(--line); }
-.content p { margin: 0 0 1.4em; }
-.back { display: inline-block; margin-top: 20px; color: var(--soft); font-size: 14px; }
-.back:hover { color: var(--accent); }
+.tags{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 12px}
+.tags a{font-size:12px;font-weight:800;letter-spacing:.3px;color:var(--accent)}
+.tags-big a{font-size:17px}.tags-big span{color:var(--sub);font-size:13px}
+.meta{margin:0;color:var(--sub);font-size:13px;font-weight:600}
+.list-title{font-size:36px;font-weight:900;letter-spacing:-1px;margin:24px 0 8px}
 
-.site-foot { padding-top: 24px; padding-bottom: 56px; color: var(--soft); font-size: 13px; }
-.site-foot a:hover { color: var(--accent); }
+.post{padding:40px 0 56px}
+.post-cover{float:right;margin:0 0 20px 32px}
+.post-cover .cover{width:150px;padding:14px}
+.post-cover .cv-title{font-size:17px}.post-cover .cv-author{font-size:11px}
+.post h1{font-family:var(--serif);font-size:38px;font-weight:700;line-height:1.3;letter-spacing:-1.2px;margin:10px 0 14px}
+.lede{font-family:var(--serif);font-size:20px;font-weight:500;color:#333;margin:0 0 16px;padding-left:16px;border-left:4px solid var(--accent)}
+.book-info{color:var(--sub);font-size:14px;font-weight:600;margin:4px 0 0}
+.content{clear:both;font-family:var(--serif);font-weight:500;font-size:18.5px;line-height:2;color:#161616;margin-top:36px;padding-top:28px;border-top:6px solid var(--line)}
+.content p{margin:0 0 1.5em}
+.back{display:inline-block;margin-top:12px;font-weight:800;color:var(--accent)}
 
-@media (max-width: 520px) {
-  .site-head { padding-top: 36px; }
-  .site-title { font-size: 28px; }
-  .card { grid-template-columns: 84px 1fr; gap: 16px; }
-  .card-cover .cover { width: 84px; }
-  .card h2 { font-size: 18px; }
-  .post h1 { font-size: 25px; }
-  .content { font-size: 17px; }
-}
+.site-foot{padding-top:32px;padding-bottom:64px;color:var(--sub);font-size:13px;font-weight:600;border-top:1px solid var(--hair);margin-top:24px}
+.site-foot a:hover{color:var(--ink)}.site-foot .dot{margin:0 8px}
+.notfound{padding:48px 0 80px}.nf-code{font-size:96px;font-weight:900;margin:0;line-height:1;color:var(--accent)}
+.notfound h1{font-family:var(--serif);font-size:28px;margin:16px 0 8px}.notfound p{color:var(--sub);margin:0}
 
-.site-foot .dot { margin: 0 6px; }
-.notfound { padding: 40px 0 80px; }
-.nf-code { font-family: var(--serif); font-size: 64px; color: var(--accent); margin: 0; line-height: 1; }
-.notfound h1 { font-family: var(--serif); font-size: 26px; margin: 16px 0 8px; }
-.notfound p { color: var(--soft); margin: 0; }
+@media (max-width:560px){.site-head{padding-top:36px}.site-title{font-size:44px;letter-spacing:-2px}
+  .card{grid-template-columns:32px 1fr 64px;gap:14px;padding:22px 0}.card::before{font-size:18px}
+  .cv-title{font-size:9px}.cv-author{display:none}.card h2{font-size:19px}.summary{font-size:15px}
+  .post-cover .cover{width:110px}.post h1{font-size:28px}.content{font-size:17px}}
