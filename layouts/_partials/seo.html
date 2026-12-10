@@ -49,8 +49,10 @@
   "keywords" (delimit (.Params.tags | default slice) ", ")
   "author" (dict "@type" "Person" "name" site.Title)
   "publisher" (dict "@type" "Organization" "name" site.Title "logo" (dict "@type" "ImageObject" "url" ("favicon.svg" | absURL)))
-  "about" (dict "@type" "Book" "name" (.Params.book | default .Title) "author" (dict "@type" "Person" "name" (.Params.author | default "")))
 }}
+{{- $about := slice -}}
+{{- range partial "books.html" . }}{{ $about = $about | append (dict "@type" "Book" "name" .title "author" (dict "@type" "Person" "name" .author)) }}{{ end -}}
+{{- $ld = merge $ld (dict "about" $about) }}
 <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
 {{- else if .IsHome }}
 {{- $ld := dict "@context" "https://schema.org" "@type" "WebSite" "name" site.Title "description" site.Params.description "url" site.Home.Permalink "inLanguage" "ko-KR" }}

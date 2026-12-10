@@ -1,6 +1,6 @@
 baseURL = "https://example.org/"   # 배포할 때 GitHub Actions가 실제 주소로 바꿔 넣음
 locale = "ko-KR"
-title = "읽고 쓰다"
+title = "화사로이 읽고 쓰다"
 hasCJKLanguage = true              # 한글 글자 수로 '몇 분이면 읽어요' 계산
 enableRobotsTXT = true             # robots.txt 만들기 (layouts/robots.txt)
 

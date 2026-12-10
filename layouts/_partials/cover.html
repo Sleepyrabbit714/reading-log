@@ -1,6 +1,10 @@
-{{/* 책 표지. 글 머리칸의 book·author·color로 그림. 모양은 CSS가 정함 */}}
-{{- $book := .Params.book | default .Title -}}
-<div class="cover" style="--c: {{ .Params.color | default "#444" | safeCSS }}" role="img" aria-label="{{ $book }} 표지">
-  <span class="cv-title">{{ $book }}</span>
-  <span class="cv-author">{{ .Params.author }}</span>
+{{/* 책 표지. 책이 여러 권이면 겹쳐 쌓아 보여 준다. 모양은 CSS가 정함 */}}
+{{- $bs := partial "books.html" . -}}
+<div class="covers{{ if gt (len $bs) 1 }} stack n{{ len $bs }}{{ end }}">
+  {{- range $i, $b := $bs }}
+  <div class="cover" style="--c: {{ $b.color | safeCSS }}; --i: {{ $i }}" role="img" aria-label="{{ $b.title }} 표지">
+    <span class="cv-title">{{ $b.title }}</span>
+    <span class="cv-author">{{ $b.author }}</span>
+  </div>
+  {{- end }}
 </div>

@@ -1,0 +1,10 @@
+{{- /* 글이 다루는 책 목록을 돌려준다.
+  여러 권:  books: [{title, author, color}, ...]
+  한 권:    book / author / color (예전 방식도 그대로 됨) */ -}}
+{{- $list := slice -}}
+{{- with .Params.books -}}
+  {{- range . -}}{{- $list = $list | append (dict "title" .title "author" (.author | default "") "color" (.color | default "#444")) -}}{{- end -}}
+{{- else -}}
+  {{- $list = $list | append (dict "title" (.Params.book | default .Title) "author" (.Params.author | default "") "color" (.Params.color | default "#444")) -}}
+{{- end -}}
+{{- return $list -}}

@@ -5,7 +5,7 @@
   <h1>{{ .Title }}</h1>
   {{ with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}
   {{ partial "meta.html" . }}
-  {{ with .Params.book }}<p class="book-info">『{{ . }}』{{ with $.Params.author }} · {{ . }}{{ end }}</p>{{ end }}
+  <p class="book-info">{{ range $i, $b := partial "books.html" . }}{{ if $i }}<span class="sep">/</span>{{ end }}『{{ $b.title }}』{{ with $b.author }} · {{ . }}{{ end }}{{ end }}</p>
   <div class="content">{{ .Content }}</div>
   <a class="back" href="{{ site.Home.RelPermalink }}">← 다른 기록 보기</a>
 </article>

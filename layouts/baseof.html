@@ -13,7 +13,7 @@
 </head>
 <body>
   <header class="site-head">
-    <a class="site-title" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+    <a class="site-title" href="{{ site.Home.RelPermalink }}">{{ if hasPrefix site.Title "화사로이 " }}<small>화사로이</small>{{ strings.TrimPrefix "화사로이 " site.Title }}{{ else }}{{ site.Title }}{{ end }}</a>
     <p class="site-desc">{{ site.Params.description }}</p>
   </header>
   <main>
