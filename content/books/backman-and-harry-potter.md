@@ -4,7 +4,7 @@ books:
   - title: "베어타운 시리즈"
     author: "프레드릭 배크만"
     color: "#34506e"
-  - title: "해리포터 시리즈"
+  - title: "해리포터"
     author: "J.K. 롤링"
     color: "#7a5a2e"
 date: 2026-12-05
