@@ -1,0 +1,7 @@
+{{ define "main" }}
+<section class="list">
+  {{ range (where site.RegularPages "Section" "books").ByDate.Reverse }}
+    {{ partial "card.html" . }}
+  {{ end }}
+</section>
+{{ end }}

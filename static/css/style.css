@@ -1,0 +1,66 @@
+:root {
+  --paper: #f7f3ec;
+  --ink: #2b2622;
+  --soft: #7a6f64;
+  --line: #e4dccf;
+  --accent: #8a4b3c;
+  --serif: 'MaruBuri', 'Noto Serif KR', serif;
+  --sans: 'Pretendard', -apple-system, 'Apple SD Gothic Neo', sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--sans); line-height: 1.7; word-break: keep-all;
+}
+a { color: inherit; text-decoration: none; }
+main, .site-head, .site-foot { max-width: 720px; margin: 0 auto; padding: 0 22px; }
+
+.site-head { padding-top: 56px; padding-bottom: 28px; border-bottom: 1px solid var(--line); margin-bottom: 36px; }
+.site-title { font-family: var(--serif); font-size: 34px; font-weight: 700; letter-spacing: -.5px; }
+.site-desc { margin: 6px 0 0; color: var(--soft); font-size: 15px; }
+
+.list { display: grid; gap: 28px; }
+.list-title { font-family: var(--serif); font-size: 26px; margin: 0 0 24px; }
+.card { display: grid; grid-template-columns: 120px 1fr; gap: 22px; align-items: start;
+  padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+.card:last-child { border-bottom: 0; }
+.card-cover .cover { width: 120px; height: auto; display: block; border-radius: 6px;
+  box-shadow: 0 8px 20px -10px rgba(43,38,34,.45); transition: transform .2s ease; }
+.card:hover .cover { transform: translateY(-3px) rotate(-1deg); }
+.card-body { min-width: 0; }
+.card h2 { overflow-wrap: anywhere; font-family: var(--serif); font-size: 21px; line-height: 1.45; margin: 6px 0 6px; }
+.card h2 a:hover { color: var(--accent); }
+.summary { margin: 0 0 8px; color: #4b433c; font-size: 15px; }
+
+.tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 10px; }
+.tags a { font-size: 13px; color: var(--accent); }
+.tags a:hover { text-decoration: underline; }
+.tags-big a { font-size: 17px; }
+.tags-big span { color: var(--soft); font-size: 13px; }
+.meta { margin: 0; color: var(--soft); font-size: 13px; }
+
+.post { padding-bottom: 40px; }
+.post-cover .cover { width: 180px; display: block; margin: 0 0 28px; border-radius: 6px;
+  box-shadow: 0 14px 30px -14px rgba(43,38,34,.5); }
+.post h1 { font-family: var(--serif); font-size: 30px; line-height: 1.4; margin: 10px 0 10px; letter-spacing: -.3px; }
+.lede { font-family: var(--serif); color: #4b433c; font-size: 17px; margin: 0 0 10px; }
+.book-info { color: var(--soft); font-size: 14px; margin: 4px 0 0; }
+.content { font-family: var(--serif); font-size: 18px; line-height: 2; margin-top: 34px;
+  padding-top: 30px; border-top: 1px solid var(--line); }
+.content p { margin: 0 0 1.4em; }
+.back { display: inline-block; margin-top: 20px; color: var(--soft); font-size: 14px; }
+.back:hover { color: var(--accent); }
+
+.site-foot { padding-top: 24px; padding-bottom: 56px; color: var(--soft); font-size: 13px; }
+.site-foot a:hover { color: var(--accent); }
+
+@media (max-width: 520px) {
+  .site-head { padding-top: 36px; }
+  .site-title { font-size: 28px; }
+  .card { grid-template-columns: 84px 1fr; gap: 16px; }
+  .card-cover .cover { width: 84px; }
+  .card h2 { font-size: 18px; }
+  .post h1 { font-size: 25px; }
+  .content { font-size: 17px; }
+}

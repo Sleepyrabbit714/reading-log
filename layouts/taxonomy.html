@@ -1,0 +1,6 @@
+{{ define "main" }}
+<h1 class="list-title">해시태그</h1>
+<ul class="tags tags-big">
+  {{ range .Data.Terms.ByCount }}<li><a href="{{ .Page.RelPermalink }}">#{{ .Page.Title }} <span>{{ .Count }}</span></a></li>{{ end }}
+</ul>
+{{ end }}

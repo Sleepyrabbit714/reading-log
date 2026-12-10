@@ -1,0 +1,12 @@
+{{ define "main" }}
+<article class="post">
+  <div class="post-cover">{{ partial "cover.html" . }}</div>
+  {{ partial "tags.html" . }}
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}
+  {{ partial "meta.html" . }}
+  {{ with .Params.book }}<p class="book-info">『{{ . }}』{{ with $.Params.author }} · {{ . }}{{ end }}</p>{{ end }}
+  <div class="content">{{ .Content }}</div>
+  <a class="back" href="{{ "/" | relURL }}">← 다른 기록 보기</a>
+</article>
+{{ end }}

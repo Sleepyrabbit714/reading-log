@@ -1,0 +1,13 @@
+baseURL = "https://example.org/"   # 배포할 때 GitHub Actions가 실제 주소로 바꿔 넣음
+locale = "ko-KR"
+title = "읽고 나서"
+hasCJKLanguage = true              # 한글 글자 수로 '몇 분이면 읽어요' 계산
+
+[params]
+  description = "책 한 권 읽고, 내 말로 남기는 기록"
+
+[taxonomies]
+  tag = "tags"
+
+[markup.goldmark.renderer]
+  hardWraps = true                 # 줄바꿈 한 번도 그대로 보이게

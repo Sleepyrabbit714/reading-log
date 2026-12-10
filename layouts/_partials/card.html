@@ -1,0 +1,9 @@
+<article class="card">
+  <a class="card-cover" href="{{ .RelPermalink }}" tabindex="-1">{{ partial "cover.html" . }}</a>
+  <div class="card-body">
+    {{ partial "tags.html" . }}
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <p class="summary">{{ .Params.summary }}</p>
+    {{ partial "meta.html" . }}
+  </div>
+</article>
