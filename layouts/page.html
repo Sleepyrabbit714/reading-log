@@ -7,6 +7,6 @@
   {{ partial "meta.html" . }}
   {{ with .Params.book }}<p class="book-info">『{{ . }}』{{ with $.Params.author }} · {{ . }}{{ end }}</p>{{ end }}
   <div class="content">{{ .Content }}</div>
-  <a class="back" href="{{ "/" | relURL }}">← 다른 기록 보기</a>
+  <a class="back" href="{{ site.Home.RelPermalink }}">← 다른 기록 보기</a>
 </article>
 {{ end }}
