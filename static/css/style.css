@@ -64,3 +64,9 @@ main, .site-head, .site-foot { max-width: 720px; margin: 0 auto; padding: 0 22px
   .post h1 { font-size: 25px; }
   .content { font-size: 17px; }
 }
+
+.site-foot .dot { margin: 0 6px; }
+.notfound { padding: 40px 0 80px; }
+.nf-code { font-family: var(--serif); font-size: 64px; color: var(--accent); margin: 0; line-height: 1; }
+.notfound h1 { font-family: var(--serif); font-size: 26px; margin: 16px 0 8px; }
+.notfound p { color: var(--soft); margin: 0; }
