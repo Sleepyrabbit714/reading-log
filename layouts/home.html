@@ -1,6 +1,8 @@
 {{ define "main" }}
-<section class="list">
-  {{ range (where site.RegularPages "Section" "books").ByDate.Reverse }}
+{{/* 번호는 먼저 쓴 글이 01, 새 글일수록 큰 번호(맨 위가 지금까지 쓴 글 수) */}}
+{{ $pages := where site.RegularPages "Section" "books" }}
+<section class="list" style="counter-reset:n {{ add (len $pages) 1 }}">
+  {{ range $pages.ByDate.Reverse }}
     {{ partial "card.html" . }}
   {{ end }}
 </section>
